@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ria – Designer</title>
+<meta name="claude:search" content="Dark, editorial portfolio of Ria, a designer based in India who makes furniture, consumer products, websites and mobile apps. The hero types out what she designs while background images change to match. Work opens as full-screen, swipeable case studies. Similar to a studio or agency portfolio site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F11;--surf:#1A1A1E;--line:#2E2E38;--ink:#E5E5EB;--mut:#8E8E9B;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,h4{font-family:Syne,"Helvetica Neue",Arial,sans-serif;font-weight:500;margin:0;letter-spacing:-.03em;line-height:.95}
+a{color:inherit}
+.mono,.label,nav,small,.chip{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.04em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(15,15,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:3.5rem;gap:1rem}
+header b{font-family:Syne,sans-serif;font-weight:700;font-size:1.1rem}
+nav{display:flex;gap:1.5rem;overflow-x:auto}
+nav a{text-decoration:none;color:var(--mut);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:calc(100svh - 3.5rem);display:flex;align-items:flex-end}
+.hbg{position:absolute;inset:0}
+.hbg>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.hbg>.on{opacity:.7;animation:kb 12s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,17,.9),rgba(15,15,17,.5) 55%,rgba(15,15,17,.15))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:6rem;padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+.big{font-size:clamp(2.6rem,9vw,8.5rem);line-height:.95;min-height:1.9em;margin:1rem 0 1.6rem}
+.cur{display:inline-block;width:.06em;height:.8em;background:var(--ink);margin-left:.06em;vertical-align:-.05em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);padding:.8rem 1.3rem;text-decoration:none;background:rgba(15,15,17,.4)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.wire{background:#14161c}
+.wire i{position:absolute;border:1px solid #4a4a58;background:rgba(255,255,255,.03)}
+.marq{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:1rem 0;color:var(--mut)}
+.marq div{display:inline-block;animation:m 40s linear infinite}
+.marq span{margin:0 1.6rem}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:clamp(4rem,9vw,7rem) 0;border-bottom:1px solid var(--line)}
+.label{color:var(--mut);margin-bottom:1.2rem;display:block}
+h2{font-size:clamp(2.2rem,5.5vw,4.5rem);margin-bottom:2.2rem}
+.show{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:3rem;align-items:start}
+.idx{list-style:none;margin:0;padding:0}
+.idx button{display:grid;grid-template-columns:3rem 1fr auto;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);padding:1.3rem 0;cursor:pointer;font:inherit;transition:opacity .3s}
+.idx li:last-child button{border-bottom:1px solid var(--line)}
+.idx .n,.idx .k{color:var(--mut);font-family:"JetBrains Mono",monospace;font-size:.78rem}
+.idx .t{font-family:Syne,sans-serif;font-size:clamp(1.9rem,4.4vw,3.8rem);letter-spacing:-.03em;line-height:1;transition:transform .35s}
+.idx:hover button:not(:hover){opacity:.3}
+.idx button:hover .t,.idx button:focus-visible .t{transform:translateX(14px)}
+.th{display:none;grid-column:1/-1;margin-top:1rem;aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--surf)}
+.stage{position:sticky;top:5.5rem;height:min(72vh,660px);overflow:hidden;border:1px solid var(--line);background:var(--surf)}
+.sin{position:absolute;inset:-4%;transition:transform .25s ease-out}
+.sin>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.sin>.on{opacity:1}
+.stage .sl{position:absolute;left:1rem;bottom:1rem;z-index:2;background:rgba(15,15,17,.8);padding:.4rem .7rem}
+.cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cap div{background:var(--bg);padding:1.6rem}
+.cap h3{font-size:1.5rem;margin:.6rem 0 .6rem}
+.cap p{margin:0;color:var(--mut)}
+.tl>div{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 2rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.tl b{font-family:Syne,sans-serif;font-weight:500;font-size:1.3rem;letter-spacing:-.02em}
+.tl p{margin:.2rem 0 0;color:var(--mut)}
+.tl small{color:var(--mut)}
+.mail{font-family:Syne,sans-serif;font-size:clamp(1.6rem,5.2vw,4.6rem);letter-spacing:-.03em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;word-break:break-word}
+footer{padding:1.6rem 0;color:var(--mut)}
+dialog#cs{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog#cs[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:calc(.9rem + env(safe-area-inset-top,0px)) clamp(1rem,4vw,2.5rem) .9rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ch h3{font-size:clamp(1.6rem,3.4vw,2.6rem)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:99px;padding:.25rem .7rem;color:var(--mut)}
+.ch button,.cf button{background:none;border:1px solid var(--line);color:var(--ink);padding:.55rem 1rem;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:.78rem}
+.ch button:hover,.cf button:hover{background:var(--ink);color:var(--bg)}
+.tr{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.tr>*{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0;padding:1rem clamp(1rem,5vw,4rem);gap:.8rem}
+.tr img{max-width:100%;max-height:calc(100dvh - 12rem);object-fit:contain}
+.tr figcaption{color:var(--mut)}
+.wf{position:relative;width:min(900px,100%);aspect-ratio:16/10;border:1px solid var(--line)}
+.tr .tx{align-items:flex-start;max-width:900px;margin:0 auto}
+.tr .tx h4{font-size:clamp(2.4rem,8vw,6rem)}
+.cf{display:flex;justify-content:space-between;align-items:center;padding:.8rem clamp(1rem,4vw,2.5rem) calc(.8rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.cf div{display:flex;gap:.6rem}
+@media (max-width:900px){.show{grid-template-columns:1fr}.stage{display:none}.th{display:block}.cap{grid-template-columns:1fr}.tl>div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.marq div,.hbg>.on,.cur{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Ria</b><nav aria-label="Sections"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<div class="hero">
+<div class="hbg" aria-hidden="true"></div>
+<div class="wrap">
+<span class="label">Ria, India</span>
+<h1 class="big"><span class="sr" style="position:absolute;left:-9999px">Ria designs furniture, products, websites and apps.</span><span aria-hidden="true">I design<br><span id="tw"></span><span class="cur"></span></span></h1>
+<div class="btns"><a class="btn mono" href="#work">See my work</a><a class="mono" href="mailto:riakgupta@gmail.com">riakgupta@gmail.com</a></div>
+</div></div>
+<div class="marq mono" aria-hidden="true"><div><span>Consumer electronics</span><span>/</span><span>Appliances</span><span>/</span><span>Air quality</span><span>/</span><span>Furniture</span><span>/</span><span>3D CAD</span><span>/</span><span>Prototyping</span><span>/</span><span>UI/UX</span><span>/</span><span>Consumer electronics</span><span>/</span><span>Appliances</span><span>/</span><span>Air quality</span><span>/</span><span>Furniture</span><span>/</span><span>3D CAD</span><span>/</span><span>Prototyping</span><span>/</span><span>UI/UX</span><span>/</span></div></div>
+
+<section id="work"><div class="wrap">
+<span class="label">01 / Work</span>
+<div class="show">
+<ol class="idx" id="idx"></ol>
+<div class="stage" id="stage" aria-hidden="true"><div class="sin" id="sin"><img class="a" alt=""><img class="b" alt=""><div class="wire" data-w="1"><i style="left:6%;top:8%;width:88%;height:8%"></i><i style="left:6%;top:22%;width:60%;height:34%"></i><i style="left:70%;top:22%;width:24%;height:34%"></i><i style="left:6%;top:62%;width:28%;height:28%"></i><i style="left:36%;top:62%;width:28%;height:28%"></i><i style="left:66%;top:62%;width:28%;height:28%"></i></div></div><span class="sl mono" id="sl"></span></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap">
+<span class="label">02 / Skills</span>
+<h2>What I do</h2>
+<div class="cap">
+<div><small>A</small><h3>Product design</h3><p>Concept, form, CMF, ergonomics, research.</p></div>
+<div><small>B</small><h3>Furniture</h3><p>Systems and production-ready models in wood and metal.</p></div>
+<div><small>C</small><h3>UI/UX</h3><p>Websites and apps, from research to screens.</p></div>
+<div><small>D</small><h3>3D CAD</h3><p>Rhino, Fusion 360, SketchUp, ZW3D, SolidWorks, AutoCAD.</p></div>
+<div><small>E</small><h3>Rendering and graphics</h3><p>KeyShot, Photoshop, Illustrator, InDesign, Procreate.</p></div>
+<div><small>F</small><h3>Prototyping</h3><p>Physical models you can hold.</p></div>
+</div></div></section>
+
+<section id="experience"><div class="wrap">
+<span class="label">03 / Experience</span>
+<h2>Timeline</h2>
+<div class="tl">
+<div><small>Oct 2026 – Present</small><div><b>Designer, TAFCO</b><p>Air purifiers, dust collectors, air quality monitors.</p></div></div>
+<div><small>May – Sep 2026</small><div><b>Designer, The Handicraft Street</b><p>Marble home décor collections.</p></div></div>
+<div><small>Jan 2025 – May 2026</small><div><b>Furniture Designer, HOF Furniture</b><p>Workstations, tables, desks, lounge seating.</p></div></div>
+<div><small>Apr – Jul 2024</small><div><b>Designer, Muse Designs</b><p>Air coolers and water purifiers.</p></div></div>
+<div><small>Jul 2023 – Feb 2024</small><div><b>Freelance designer</b><p>Products, graphics and an earphone concept.</p></div></div>
+<div><small>2018 – 2023</small><div><b>Integrated Master’s in Design</b><p>GLS Institute of Design.</p></div></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<span class="label">04 / Contact</span>
+<h2>Let’s talk.</h2>
+<p style="max-width:34rem;color:var(--mut);margin:0 0 1.6rem">Open to product, furniture and UI/UX roles, and freelance work. Based in India.</p>
+<a class="mail" href="mailto:riakgupta@gmail.com">riakgupta@gmail.com</a>
+</div></section>
+</main>
+<footer><div class="wrap mono">Ria, India</div></footer>
+
+<dialog id="cs" aria-label="Case study"><div class="ch"><h3 id="ct"></h3><div class="chips" id="cc"></div><button type="button" id="cx">Close</button></div><div class="tr" id="tr"></div><div class="cf"><span class="mono" id="cn"></span><div><button type="button" id="pv" aria-label="Previous">←</button><button type="button" id="nx" aria-label="Next">→</button></div></div></dialog>
+
+<div id="assets" hidden>
+<img id="a-aero-hero" src="images/aero-hero.jpg" alt=""><img id="a-aero-research" src="images/aero-research.jpg" alt=""><img id="a-aero-sketches" src="images/aero-sketches.jpg" alt=""><img id="a-aero-exploded" src="images/aero-exploded.jpg" alt=""><img id="a-aero-ortho" src="images/aero-ortho.jpg" alt=""><img id="a-aero-app" src="images/aero-app.jpg" alt="">
+<img id="a-chair-scene" src="images/chair-scene.jpg" alt=""><img id="a-chair-market" src="images/chair-market.jpg" alt=""><img id="a-chair-sketches" src="images/chair-sketches.jpg" alt=""><img id="a-chair-3d" src="images/chair-3d.jpg" alt=""><img id="a-chair-final" src="images/chair-final.jpg" alt=""><img id="a-chair-drawing" src="images/chair-drawing.jpg" alt="">
+<img id="a-ws-photo" src="images/ws-photo.jpg" alt=""><img id="a-ws-parts" src="images/ws-parts.jpg" alt=""><img id="a-ws-variants" src="images/ws-variants.jpg" alt=""><img id="a-ws-layouts" src="images/ws-layouts.jpg" alt="">
+<img id="a-pur-lead" src="images/pur-lead.jpg" alt=""><img id="a-pur-market" src="images/pur-market.jpg" alt=""><img id="a-pur-mood" src="images/pur-mood.jpg" alt=""><img id="a-pur-sketches" src="images/pur-sketches.jpg" alt="">
+</div>
+<script>
+(function(){
+var D=document,$=function(s){return D.querySelector(s)};
+function A(id){return D.getElementById('a-'+id).src}
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* HERO */
+var W=[['furniture','ws-layouts'],['chairs','chair-scene'],['tables','ws-photo'],['water purifiers','pur-lead'],['air purifiers','aero-hero'],['websites','wire'],['mobile apps','aero-app']];
+var hb=$('.hbg'),tw=$('#tw'),layers={};
+W.forEach(function(w){var k=w[1];if(layers[k])return;var e;
+ if(k==='wire'){e=$('.wire').cloneNode(true)}else{e=D.createElement('img');e.src=A(k);e.alt=''}
+ e.dataset.k=k;hb.appendChild(e);layers[k]=e});
+function show(k){Object.keys(layers).forEach(function(x){layers[x].classList.toggle('on',x===k)})}
+(async function(){
+ var i=0;
+ if(reduce){while(true){tw.textContent=W[i][0];show(W[i][1]);i=(i+1)%W.length;await sleep(3000)}}
+ while(true){
+  show(W[i][1]);
+  for(var c=0;c<W[i][0].length;c++){tw.textContent+=W[i][0][c];await sleep(85)}
+  await sleep(1800);
+  while(tw.textContent.length){tw.textContent=tw.textContent.slice(0,-1);await sleep(38)}
+  await sleep(250);i=(i+1)%W.length;
+ }
+})();
+/* WORK */
+var P=[
+{n:'01',t:'Aero',k:'Air sanitiser + app',lead:'aero-hero',chips:['Concept','Team of three'],s:[['aero-research','Research'],['aero-sketches','Ideas'],['aero-exploded','Build'],['aero-ortho','Drawings'],['aero-hero','Outcome'],['aero-app','App']]},
+{n:'02',t:'Lounge chair',k:'Furniture',lead:'chair-scene',chips:['Paused before manufacture','KeyShot + AI scenes'],s:[['chair-market','Research'],['chair-sketches','Ideas'],['chair-3d','Studies'],['chair-final','Outcome'],['chair-drawing','Drawing']]},
+{n:'03',t:'Modular workstations',k:'Furniture system',lead:'ws-photo',chips:['HOF Furniture','Some company renders'],s:[['ws-parts','Parts'],['ws-variants','Variants'],['ws-layouts','Layouts']]},
+{n:'04',t:'Water purifier',k:'Appliance',lead:'pur-lead',chips:['Research + sketches'],s:[['pur-market','Research'],['pur-mood','Mood'],['pur-sketches','Sketches']]},
+/* PLACEHOLDERS: GeekLearn and Prolead show wireframe stand-ins. To use real screens, replace w:[...] with s:[['image-id','Label'],...] and add the images to the assets block. */
+{n:'05',t:'GeekLearn',k:'Website',lead:'wire',chips:['Web + mobile','UX research'],w:['Home','Courses','Placements']},
+{n:'06',t:'Prolead',k:'Website',lead:'wire',chips:['Web','Mortgage + insurance'],w:['Home','Calculator','Guides']},
+{n:'07',t:'Aero app',k:'Mobile app',lead:'aero-app',chips:['Companion app'],s:[['aero-app','In use']]}
+];
+var idx=$('#idx'),sin=$('#sin'),sa=sin.querySelector('.a'),sb=sin.querySelector('.b'),sw=sin.querySelector('.wire'),sl=$('#sl'),flip=false;
+function stage(p){
+ if(p.lead==='wire'){sa.classList.remove('on');sb.classList.remove('on');sw.classList.add('on')}
+ else{sw.classList.remove('on');var t=flip?sb:sa,o=flip?sa:sb;t.src=A(p.lead);t.classList.add('on');o.classList.remove('on');flip=!flip}
+ sl.textContent=p.n+' / '+p.t;
+}
+P.forEach(function(p,i){
+ var li=D.createElement('li'),b=D.createElement('button');b.type='button';
+ b.innerHTML='<span class="n">'+p.n+'</span><span class="t">'+p.t+'</span><span class="k">'+p.k+'</span>';
+ var th;if(p.lead==='wire'){th=D.createElement('div');th.className='th wire';th.style.position='relative';th.innerHTML=sw.innerHTML}else{th=D.createElement('img');th.className='th';th.src=A(p.lead);th.alt=''}
+ b.appendChild(th);
+ b.addEventListener('mouseenter',function(){stage(p)});b.addEventListener('focus',function(){stage(p)});
+ b.addEventListener('click',function(){openCS(p)});
+ li.appendChild(b);idx.appendChild(li);
+});
+stage(P[0]);
+var st=$('#stage');
+st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sin.style.transform='translate3d('+(x*-22)+'px,'+(y*-22)+'px,0)'});
+st.addEventListener('mouseleave',function(){sin.style.transform=''});
+/* CASE STUDY */
+var cs=$('#cs'),tr=$('#tr'),cn=$('#cn');
+function count(){var n=tr.children.length,i=Math.round(tr.scrollLeft/Math.max(tr.clientWidth,1))+1;cn.textContent=i+' / '+n}
+function openCS(p){
+ $('#ct').textContent=p.t;
+ $('#cc').innerHTML=p.chips.map(function(c){return '<span class="chip">'+c+'</span>'}).join('');
+ tr.innerHTML='';
+ (p.s||[]).forEach(function(s){var f=D.createElement('figure'),im=D.createElement('img'),c=D.createElement('figcaption');im.src=A(s[0]);im.alt=p.t+', '+s[1];c.className='mono';c.textContent=s[1];f.appendChild(im);f.appendChild(c);tr.appendChild(f)});
+ (p.w||[]).forEach(function(l){var f=D.createElement('figure'),d=D.createElement('div'),c=D.createElement('figcaption');d.className='wire wf';d.innerHTML=sw.innerHTML;c.className='mono';c.textContent=l;f.appendChild(d);f.appendChild(c);tr.appendChild(f)});
+ cs.showModal();tr.scrollLeft=0;count();
+}
+tr.addEventListener('scroll',count);
+$('#cx').addEventListener('click',function(){cs.close()});
+$('#nx').addEventListener('click',function(){tr.scrollBy({left:tr.clientWidth,behavior:'smooth'})});
+$('#pv').addEventListener('click',function(){tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'})});
+cs.addEventListener('keydown',function(e){if(e.key==='ArrowRight')$('#nx').click();if(e.key==='ArrowLeft')$('#pv').click()});
+})();
+</script>
+</body>
+</html>
