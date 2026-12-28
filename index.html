@@ -159,7 +159,7 @@ function A(id){return D.getElementById('a-'+id).src}
 var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* HERO */
-var W=[['furniture','ws-layouts'],['chairs','chair-scene'],['tables','ws-photo'],['water purifiers','pur-lead'],['air purifiers','aero-hero'],['websites','wire'],['mobile apps','aero-app']];
+var W=[['water purifiers','pur-lead'],['websites','wire'],['chairs','chair-scene'],['mobile apps','aero-app'],['workstations','ws-photo']];
 var hb=$('.hbg'),tw=$('#tw'),layers={};
 W.forEach(function(w){var k=w[1];if(layers[k])return;var e;
  if(k==='wire'){e=$('.wire').cloneNode(true)}else{e=D.createElement('img');e.src=A(k);e.alt=''}
